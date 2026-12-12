@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarYield | Energy Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">☀ SolarYield</div>
+        <div class="api-status">
+            <span id="statusDot"></span>
+            <span id="apiStatus">Connecting...</span>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">AI POWERED SOLAR ANALYTICS</p>
+            <h1>Solar energy,<br><span>intelligently predicted.</span></h1>
+            <p class="subtitle">
+                Estimate your daily solar energy production using machine learning.
+            </p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card input-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">PREDICTION INPUT</p>
+                        <h2>Solar Conditions</h2>
+                    </div>
+                    <span class="icon">☀</span>
+                </div>
+
+                <form id="predictionForm">
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="irradiance">Solar Irradiance</label>
+                            <div class="input-wrap">
+                                <input type="number" id="irradiance" value="800" min="0" step="any" required>
+                                <span>W/m²</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="temperature">Temperature</label>
+                            <div class="input-wrap">
+                                <input type="number" id="temperature" value="30" step="any" required>
+                                <span>°C</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="humidity">Humidity</label>
+                            <div class="input-wrap">
+                                <input type="number" id="humidity" value="60" min="0" max="100" step="any" required>
+                                <span>%</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="wind">Wind Speed</label>
+                            <div class="input-wrap">
+                                <input type="number" id="wind" value="3" min="0" step="any" required>
+                                <span>m/s</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="capacity">Panel Capacity</label>
+                            <div class="input-wrap">
+                                <input type="number" id="capacity" value="7" min="0.01" step="any" required>
+                                <span>kW</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="sunshine">Sunshine Hours</label>
+                            <div class="input-wrap">
+                                <input type="number" id="sunshine" value="8" min="0" max="24" step="any" required>
+                                <span>Hours</span>
+                            </div>
+                        </div>
+
+                        <div class="field full-width">
+                            <label for="cloud">Cloud Cover</label>
+                            <div class="input-wrap">
+                                <input type="number" id="cloud" value="15" min="0" max="100" step="any" required>
+                                <span>%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="predictBtn">
+                        Predict Energy <span>→</span>
+                    </button>
+
+                    <p id="errorMessage" class="error-message"></p>
+                </form>
+            </div>
+
+            <div class="right-column">
+
+                <div class="card result-card">
+                    <p class="eyebrow">PREDICTION RESULT</p>
+                    <h2>Estimated Daily Energy</h2>
+
+                    <div class="result-value">
+                        <span id="resultValue">--</span>
+                        <small>kWh/day</small>
+                    </div>
+
+                    <div class="result-line">
+                        <div id="resultBar"></div>
+                    </div>
+
+                    <p class="result-note" id="resultMessage">
+                        Enter solar conditions to generate a prediction.
+                    </p>
+                </div>
+
+                <div class="card info-card">
+                    <p class="eyebrow">HOW IT WORKS</p>
+                    <h3>Machine Learning Model</h3>
+                    <p>
+                        SolarYield uses a trained Linear Regression model
+                        to estimate daily energy generation from seven
+                        environmental and system inputs.
+                    </p>
+                    <div class="model-tag">SCIKIT-LEARN · LINEAR REGRESSION</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card history-card">
+            <div class="history-heading">
+                <div>
+                    <p class="eyebrow">YOUR ACTIVITY</p>
+                    <h2>Prediction History</h2>
+                </div>
+                <button class="clear-btn" id="clearHistoryBtn">Clear History</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date & Time</th>
+                            <th>Panel Capacity</th>
+                            <th>Irradiance</th>
+                            <th>Predicted Energy</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="5" class="empty">Loading history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 SolarYield · Machine Learning Based Energy Prediction</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
